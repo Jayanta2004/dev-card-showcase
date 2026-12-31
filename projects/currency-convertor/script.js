@@ -5,7 +5,7 @@ const convertBtn = document.getElementById("convertBtn");
 const result = document.getElementById("result");
 
 // Free exchange rate API
-const API_URL = "https://api.exchangerate.host/latest";
+const API_URL = "https://allratestoday.com/api/compat/exchangerate-host/latest";
 
 // Common currencies
 const currencies = [
@@ -39,7 +39,8 @@ async function convertCurrency() {
     const response = await fetch(`${API_URL}?base=${fromCurrency.value}`);
     const data = await response.json();
 
-    const rate = data.rates[toCurrency.value];
+    // The base currency itself is not in the rates list
+    const rate = fromCurrency.value === toCurrency.value ? 1 : data.rates[toCurrency.value];
     const converted = (amount * rate).toFixed(2);
 
     result.textContent = 
